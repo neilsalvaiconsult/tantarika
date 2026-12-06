@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f5c43" />
+  <title>Tantarika · Registro de Ventas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       1. VARIABLES DE DISEÑO Y TEMA (MODO CLARO / MODO OSCURO)
+       ======================================================================== */
+    :root {
+      --bg-outer: #e9eef2;
+      --bg-app: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-elevated: #f0f4f7;
+      --bg-input: #f8fafc;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e2e8f0;
+      --border-focus: #0f5c43;
+
+      --accent: #0f5c43;
+      --accent-hover: #0b4734;
+      --accent-soft: rgba(15, 92, 67, 0.11);
+      --accent-text: #0f5c43;
+
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.13);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.12);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --nav-height: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #070b10;
+      --bg-app: #0d131a;
+      --bg-card: #151e29;
+      --bg-elevated: #1c2735;
+      --bg-input: #101720;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #253244;
+      --border-focus: #34d399;
+
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-text: #34d399;
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.16);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ========================================================================
+       2. RESET Y LAYOUT VERTICAL MOBILE-FIRST
+       ======================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      line-height: 1.45;
+      min-height: 100%;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hidden { display: none !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ========================================================================
+       3. CABECERA CON IMAGEN DE FONDO Y AVATAR (img/fotoFondo.jpg, img/fotoAvatar.jpg)
+       ======================================================================== */
+    .profile-banner {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 16px 18px;
+      background: linear-gradient(135deg, #0b3b2c 0%, #0f5c43 55%, #167959 100%);
+      color: #ffffff;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .profile-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      pointer-events: none;
+    }
+
+    .profile-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 28, 21, 0.55) 0%, rgba(10, 44, 33, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    .profile-banner-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .banner-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn-glass {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .icon-btn-glass:active { transform: scale(0.95); }
+    .icon-btn-glass:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .user-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .user-meta {
+      min-width: 0;
+    }
+
+    .user-name {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-role-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .role-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .role-badge.admin {
+      background: #fbbf24;
+      color: #1f2937;
+    }
+
+    .debtors-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f5c43;
+      font-weight: 700;
+      font-size: 0.82rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .debtors-trigger-btn:active { transform: scale(0.96); }
+
+    .debt-pill-count {
+      background: #dc2626;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* ========================================================================
+       4. PANTALLA DE LOGIN
+       ======================================================================== */
+    .login-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 18px 18px;
+    }
+
+    .login-hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      padding: 28px 20px 24px;
+      background: linear-gradient(135deg, #0b3b2c 0%, #0f5c43 60%, #19825f 100%);
+      color: #ffffff;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .login-hero .avatar-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-width: 3px;
+    }
+
+    .login-hero h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .login-hero p {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .login-top-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ========================================================================
+       5. TARJETAS, FORMULARIOS Y BOTONES
+       ======================================================================== */
+    .main-content {
+      flex: 1;
+      padding: 16px 14px calc(var(--nav-height) + 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .req-star {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .input-with-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-btn .input {
+      padding-right: 44px;
+    }
+
+    .input-trailing-btn {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .stepper-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      overflow: hidden;
+      height: 44px;
+    }
+
+    .stepper-btn {
+      width: 40px;
+      height: 100%;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper-btn:active { background: var(--accent-soft); }
+
+    .stepper-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    /* Combobox desplegable con búsqueda y alta rápida */
+    .combobox-wrap {
+      position: relative;
+    }
+
+    .combobox-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 65;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      max-height: 220px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .combobox-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      transition: background 0.12s ease;
+    }
+
+    .combobox-item:last-child {
+      border-bottom: none;
+    }
+
+    .combobox-item:hover,
+    .combobox-item:active {
+      background: var(--bg-elevated);
+    }
+
+    .combobox-item.add-new {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .combobox-empty {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Chips táctiles */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .choice-chip {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .choice-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px var(--accent-soft);
+    }
+
+    .choice-chip.debt-active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px var(--accent-soft);
+      transition: background 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger-soft {
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-edit-soft {
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--info-soft);
+      color: var(--info);
+      font-weight: 600;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ========================================================================
+       6. KPIs Y RESUMEN POR CATEGORÍAS (DÍA / MES / AÑO)
+       ======================================================================== */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.highlight {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--accent) 0%, #167959 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      opacity: 0.82;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.highlight .kpi-value {
+      font-size: 1.7rem;
+    }
+
+    .kpi-foot {
+      font-size: 0.74rem;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .cat-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-bar-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .cat-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .cat-name { font-weight: 700; color: var(--text-primary); }
+    .cat-amount { font-weight: 800; color: var(--accent-text); }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, #34d399 100%);
+      transition: width 0.35s ease;
+    }
+
+    .cat-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .method-pills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .method-mini-card {
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .method-mini-name { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .method-mini-val { font-size: 0.98rem; font-weight: 800; color: var(--text-primary); }
+
+    /* ========================================================================
+       7. LISTADO DE VENTAS Y TARJETAS DE DEUDORES
+       ======================================================================== */
+    .sale-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sale-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sale-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sale-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .sale-amount {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    .sale-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .badge.debt {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge.cash {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge.digital {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .sale-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .sale-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* ========================================================================
+       8. NAVEGACIÓN INFERIOR (BOTTOM BAR) Y FOOTER
+       ======================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: var(--nav-height);
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 4px 6px env(safe-area-inset-bottom, 4px);
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 10px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 12px 14px 18px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .app-footer a {
+      color: var(--accent-text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .app-footer a:hover { text-decoration: underline; }
+
+    /* ========================================================================
+       9. MODALES (DEUDORES / PAGOS / EDICIÓN / CONFIG) Y TOAST
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      background: var(--bg-app);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 520px) {
+      .modal-sheet {
+        border-radius: 20px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .debtor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .debtor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .debtor-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .debtor-saldo {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--danger);
+    }
+
+    .debtor-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-elevated);
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      text-align: center;
+    }
+
+    .debtor-stats strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      margin-top: 1px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 440px;
+      width: calc(100% - 28px);
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 120;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+    .toast.warning { background: #92400e; }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .alert-inline {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .alert-inline.warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .alert-inline.info {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =================================================================== -->
+    <!-- PANTALLA DE LOGIN                                                   -->
+    <!-- =================================================================== -->
+    <section id="loginView" class="login-view">
+      <div>
+        <div class="login-top-tools">
+          <button type="button" id="openApiConfigBtn" class="chip-action-btn" title="Configurar URL de Google Apps Script">
+            <span>⚙️</span> <span>URL API</span>
+          </button>
+          <button type="button" class="chip-action-btn theme-toggle-btn" title="Cambiar modo oscuro">
+            <span class="theme-icon">🌙</span> <span class="theme-label">Oscuro</span>
+          </button>
+        </div>
+
+        <div class="login-hero">
+          <img class="profile-banner-bg" src="img/fotoFondo.jpg" alt="" onerror="this.style.display='none'" />
+          <div class="profile-banner-overlay"></div>
+          <div class="profile-banner-content">
+            <div class="avatar-wrap">
+              <img src="img/fotoAvatar.jpg" alt="Tantarika" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <span class="hidden">TK</span>
+            </div>
+            <div>
+              <h1>Tienda Tantarika</h1>
+              <p>Control diario de ventas, categorías y cobranzas</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Iniciar sesión</h2>
+              <p class="card-subtitle">Acceso exclusivo para correos autorizados</p>
+            </div>
+          </div>
+          <form id="loginForm" class="form-grid" autocomplete="on">
+            <div class="field">
+              <label for="loginEmail">Correo autorizado <span class="req-star">*</span></label>
+              <input id="loginEmail" class="input" type="email" placeholder="ejemplo@gmail.com" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="loginPin">PIN de acceso <span class="req-star">*</span></label>
+              <div class="input-with-btn">
+                <input id="loginPin" class="input" type="password" inputmode="numeric" placeholder="••••" required autocomplete="current-password" />
+                <button type="button" id="togglePinBtn" class="input-trailing-btn" aria-label="Mostrar u ocultar PIN">👁️</button>
+              </div>
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn-primary">
+              <span>Ingresar a Tantarika</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        <div>© 2026 <a href="https://neilsalvaiconsult.github.io/NAiconsult/" target="_blank" rel="noopener noreferrer">NAiconsult</a> · Lima, Perú</div>
+        <div>Todos los derechos reservados.</div>
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- APLICACIÓN PRINCIPAL                                                -->
+    <!-- =================================================================== -->
+    <section id="appView" class="hidden" style="display:flex; flex-direction:column; flex:1;">
+      <!-- Banner de perfil con fotoFondo y fotoAvatar -->
+      <header class="profile-banner">
+        <img class="profile-banner-bg" src="img/fotoFondo.jpg" alt="Fondo de perfil" onerror="this.style.display='none'" />
+        <div class="profile-banner-overlay"></div>
+
+        <div class="profile-banner-content">
+          <div class="banner-top-row">
+            <div class="brand-pill">
+              <span>🛍️</span>
+              <span>Tantarika</span>
+            </div>
+            <div class="banner-actions">
+              <button type="button" id="refreshDataBtn" class="icon-btn-glass" title="Actualizar datos">🔄</button>
+              <button type="button" class="icon-btn-glass theme-toggle-btn" title="Cambiar modo oscuro">
+                <span class="theme-icon">🌙</span>
+              </button>
+              <button type="button" id="logoutBtn" class="icon-btn-glass" title="Cerrar sesión">🚪</button>
+            </div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-identity">
+              <div class="avatar-wrap">
+                <img id="userAvatarImg" src="img/fotoAvatar.jpg" alt="Avatar del usuario" />
+                <span id="userInitials" class="hidden">TK</span>
+              </div>
+              <div class="user-meta">
+                <p id="userDisplayName" class="user-name">Alias</p>
+                <div class="user-role-row">
+                  <span id="userRoleBadge" class="role-badge">Colaborador</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="openDebtorsBtn" class="debtors-trigger-btn">
+              <span>💳 Deudas</span>
+              <span id="debtorsCountBadge" class="debt-pill-count">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contenedor de vistas -->
+      <main class="main-content">
+        <!-- VISTA 1: REGISTRAR VENTA -->
+        <section id="tab-register" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Nueva venta del día</h2>
+                <p class="card-subtitle">Se guarda directamente en RegistroDeVentas</p>
+              </div>
+              <span id="todayBadge" class="badge"></span>
+            </div>
+
+            <form id="saleForm" class="form-grid">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="saleDate">Fecha <span class="req-star">*</span></label>
+                  <input id="saleDate" class="input" type="date" required />
+                </div>
+                <div class="field">
+                  <label for="saleQty">Cantidad <span class="req-star">*</span></label>
+                  <div class="stepper-wrap">
+                    <button type="button" class="stepper-btn" data-step="-1">−</button>
+                    <input id="saleQty" class="stepper-input" type="number" min="1" step="1" value="1" required />
+                    <button type="button" class="stepper-btn" data-step="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Categoría <span class="req-star">*</span></label>
+                <div id="saleCategoryChips" class="chip-group"></div>
+                <input id="saleCategory" type="hidden" required />
+              </div>
+
+              <div class="field">
+                <label for="saleProduct">Descripción del producto <span class="req-star">*</span></label>
+                <input id="saleProduct" class="input" type="text" list="productSuggestions" placeholder="Ej. Galleta Ritz, Gaseosa, Caballas..." required />
+                <datalist id="productSuggestions"></datalist>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="saleAmount">Monto (S/) <span class="req-star">*</span></label>
+                  <input id="saleAmount" class="input" type="number" min="0.10" step="0.10" inputmode="decimal" placeholder="0.00" required />
+                </div>
+                <div class="field">
+                  <label for="saleObs">Observaciones</label>
+                  <input id="saleObs" class="input" type="text" placeholder="Opcional (-)" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Método de pago <span class="req-star">*</span></label>
+                <div id="saleMethodChips" class="chip-group"></div>
+                <input id="saleMethod" type="hidden" required />
+              </div>
+
+              <div id="saleClientWrap" class="field">
+                <label for="saleClientInput">
+                  Cliente
+                  <span style="font-weight:400; color:var(--text-muted);">(Opcional — busca o agrega uno nuevo)</span>
+                </label>
+                <div id="saleClientCombobox" class="combobox-wrap">
+                  <div class="input-with-btn">
+                    <input id="saleClientInput" class="input" type="text" placeholder="Escribe para buscar o agregar cliente..." autocomplete="off" />
+                    <button type="button" id="saleClientClearBtn" class="input-trailing-btn hidden" aria-label="Limpiar cliente">✕</button>
+                  </div>
+                  <div id="saleClientDropdown" class="combobox-dropdown hidden" role="listbox"></div>
+                </div>
+                <div id="saleClientDebtHint" class="hidden" style="font-size:0.75rem; color:var(--warning); margin-top:2px;">
+                  💡 Si la venta es "Debe", es recomendable indicar el cliente para llevar su cuenta.
+                </div>
+              </div>
+
+              <button type="submit" id="saveSaleBtn" class="btn-primary">
+                <span>Registrar venta</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Últimas ventas de hoy</h3>
+                <p id="todaySummaryLine" class="card-subtitle">0 ventas registradas</p>
+              </div>
+              <button type="button" class="btn-secondary" style="min-height:34px; padding:6px 10px; font-size:0.78rem;" onclick="App.switchTab('history')">Ver todo</button>
+            </div>
+            <div id="todaySalesList" class="sale-list"></div>
+          </div>
+        </section>
+
+        <!-- VISTA 2: RESUMEN Y KPIs -->
+        <section id="tab-summary" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Resumen de ventas</h2>
+                <p class="card-subtitle">Desglose por categoría y KPIs clave</p>
+              </div>
+            </div>
+
+            <div class="segmented" style="margin-bottom:10px;">
+              <button type="button" class="seg-btn active" data-period="day">Día</button>
+              <button type="button" class="seg-btn" data-period="month">Mes</button>
+              <button type="button" class="seg-btn" data-period="year">Año</button>
+            </div>
+
+            <div id="summaryPickerDay" class="field">
+              <label for="summaryDateInput">Seleccionar día</label>
+              <input id="summaryDateInput" class="input" type="date" />
+            </div>
+            <div id="summaryPickerMonth" class="field hidden">
+              <label for="summaryMonthInput">Seleccionar mes</label>
+              <input id="summaryMonthInput" class="input" type="month" />
+            </div>
+            <div id="summaryPickerYear" class="field hidden">
+              <label for="summaryYearSelect">Seleccionar año</label>
+              <select id="summaryYearSelect" class="select"></select>
+            </div>
+          </div>
+
+          <div id="kpiGrid" class="kpi-grid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Ventas por categoría</h3>
+                <p id="catPeriodSubtitle" class="card-subtitle"></p>
+              </div>
+            </div>
+            <div id="categoryBreakdown"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Por método de pago</h3>
+                <p class="card-subtitle">Distribución del período seleccionado</p>
+              </div>
+            </div>
+            <div id="methodBreakdown" class="method-pills-grid"></div>
+          </div>
+        </section>
+
+        <!-- VISTA 3: HISTORIAL -->
+        <section id="tab-history" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Historial de ventas</h2>
+                <p id="historyRoleHint" class="card-subtitle"></p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <input id="historySearch" class="input" type="search" placeholder="🔍 Buscar producto, cliente o ID..." />
+              <div class="form-row-2">
+                <select id="historyCatFilter" class="select">
+                  <option value="">Todas las categorías</option>
+                </select>
+                <select id="historyMethodFilter" class="select">
+                  <option value="">Todos los pagos</option>
+                </select>
+              </div>
+              <input id="historyDateFilter" class="input" type="date" title="Filtrar por fecha específica" />
+            </div>
+          </div>
+
+          <div id="historySalesList" class="sale-list"></div>
+        </section>
+
+        <!-- VISTA 4: ADMINISTRACIÓN (SOLO ADMINISTRADOR) -->
+        <section id="tab-admin" class="tab-panel hidden">
+          <div class="alert-inline info">
+            Panel exclusivo de <strong>Administrador</strong> para gestionar catálogos maestros y accesos.
+          </div>
+
+          <!-- Nuevo Cliente -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Registrar nuevo cliente</h3>
+                <p class="card-subtitle">Hoja NombreCliente (ocupa la primera fila libre)</p>
+              </div>
+            </div>
+            <form id="adminClientForm" class="form-grid">
+              <div class="field">
+                <label for="newClientName">Nombre del cliente <span class="req-star">*</span></label>
+                <input id="newClientName" class="input" type="text" placeholder="Ej. María Mendoza" required />
+              </div>
+              <div class="field">
+                <label for="newClientObs">Observación</label>
+                <input id="newClientObs" class="input" type="text" placeholder="Opcional (-)" />
+              </div>
+              <button type="submit" class="btn-primary">Agregar cliente</button>
+            </form>
+          </div>
+
+          <!-- Nueva Categoría -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Registrar nueva categoría</h3>
+                <p class="card-subtitle">Hoja Categorias</p>
+              </div>
+            </div>
+            <form id="adminCategoryForm" class="form-grid">
+              <div class="field">
+                <label for="newCategoryName">Nombre de categoría <span class="req-star">*</span></label>
+                <input id="newCategoryName" class="input" type="text" placeholder="Ej. Lácteos" required />
+              </div>
+              <button type="submit" class="btn-primary">Agregar categoría</button>
+            </form>
+            <div id="adminCategoriesChips" class="chip-group" style="margin-top:12px;"></div>
+          </div>
+
+          <!-- Nuevo Método de Pago -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Registrar nuevo método de pago</h3>
+                <p class="card-subtitle">Hoja MetodoPago</p>
+              </div>
+            </div>
+            <form id="adminMethodForm" class="form-grid">
+              <div class="field">
+                <label for="newMethodName">Nombre del método de pago <span class="req-star">*</span></label>
+                <input id="newMethodName" class="input" type="text" placeholder="Ej. Tarjeta POS" required />
+              </div>
+              <button type="submit" class="btn-primary">Agregar método de pago</button>
+            </form>
+            <div id="adminMethodsChips" class="chip-group" style="margin-top:12px;"></div>
+          </div>
+
+          <!-- Nuevo Correo Autorizado -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Registrar correo autorizado</h3>
+                <p class="card-subtitle">Hoja CorreosAutorizados</p>
+              </div>
+            </div>
+            <form id="adminUserForm" class="form-grid">
+              <div class="field">
+                <label for="newUserEmail">Correo electrónico <span class="req-star">*</span></label>
+                <input id="newUserEmail" class="input" type="email" placeholder="colaborador@gmail.com" required />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="newUserName">Nombre de usuario <span class="req-star">*</span></label>
+                  <input id="newUserName" class="input" type="text" placeholder="Nombre completo" required />
+                </div>
+                <div class="field">
+                  <label for="newUserAlias">Alias <span class="req-star">*</span></label>
+                  <input id="newUserAlias" class="input" type="text" placeholder="Ej. Colaborador2" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="newUserRole">Tipo <span class="req-star">*</span></label>
+                <select id="newUserRole" class="select">
+                  <option value="Colaborador">Colaborador</option>
+                  <option value="Propietario">Propietario</option>
+                  <option value="Administrador">Administrador</option>
+                </select>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="newUserPin">PIN (mín. 4) <span class="req-star">*</span></label>
+                  <input id="newUserPin" class="input" type="text" inputmode="numeric" minlength="4" placeholder="1234" required />
+                </div>
+                <div class="field">
+                  <label for="newUserComment">Comentario</label>
+                  <input id="newUserComment" class="input" type="text" placeholder="-" />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Autorizar correo</button>
+            </form>
+            <div id="adminUsersList" class="sale-list" style="margin-top:12px;"></div>
+          </div>
+        </section>
+
+        <!-- Footer obligatorio -->
+        <footer class="app-footer">
+          <div>© 2026 <a href="https://neilsalvaiconsult.github.io/NAiconsult/" target="_blank" rel="noopener noreferrer">NAiconsult</a> · Lima, Perú</div>
+          <div>Todos los derechos reservados.</div>
+        </footer>
+      </main>
+
+      <!-- Barra de navegación inferior -->
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-tab="register">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Registrar</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
+          <span>Resumen</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span>Historial</span>
+        </button>
+        <button type="button" id="navAdminBtn" class="nav-btn hidden" data-tab="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CLIENTES CON DEUDA + REGISTRO DE PAGOS                       -->
+  <!-- ===================================================================== -->
+  <div id="debtorsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="debtorsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="debtorsModalTitle" class="modal-title">Clientes con deuda</h2>
+          <p id="debtorsTotalSubtitle" class="card-subtitle">Ordenados de mayor a menor saldo</p>
+        </div>
+        <button type="button" class="btn-secondary" style="min-height:34px; padding:6px 10px;" onclick="App.closeModal('debtorsModal')">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Sub-panel de registro de pago (se muestra al elegir cliente) -->
+        <div id="paymentFormCard" class="card hidden" style="border-color: var(--accent);">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Registrar pago de deuda</h3>
+              <p id="paymentClientSubtitle" class="card-subtitle"></p>
+            </div>
+            <button type="button" class="btn-secondary" style="min-height:30px; padding:4px 9px; font-size:0.76rem;" onclick="App.hidePaymentForm()">Cancelar</button>
+          </div>
+          <form id="paymentForm" class="form-grid">
+            <input id="payClientName" type="hidden" />
+            <div class="form-row-2">
+              <div class="field">
+                <label for="payAmount">Pago (S/) <span class="req-star">*</span></label>
+                <input id="payAmount" class="input" type="number" min="0.10" step="0.10" inputmode="decimal" required />
+              </div>
+              <div class="field">
+                <label for="payDate">Fecha <span class="req-star">*</span></label>
+                <input id="payDate" class="input" type="date" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="payObs">Observación</label>
+              <input id="payObs" class="input" type="text" placeholder="Ej. Yape, Efectivo, abono parcial" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="payFullBtn" class="btn-secondary" style="flex:1;">Pagar saldo total</button>
+              <button type="submit" id="savePaymentBtn" class="btn-primary" style="flex:1.4;">Guardar pago</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Buscador por nombre -->
+        <input id="debtorSearchInput" class="input" type="search" placeholder="🔍 Buscar cliente por nombre..." />
+
+        <!-- Lista de deudores ordenada de mayor a menor -->
+        <div id="debtorsList" class="sale-list"></div>
+
+        <!-- Pagos recientes -->
+        <div class="card" style="margin-top:4px;">
+          <div class="card-header">
+            <h3 class="card-title" style="font-size:0.9rem;">Últimos pagos registrados</h3>
+          </div>
+          <div id="recentPaymentsList" class="sale-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EDITAR VENTA (SOLO ADMINISTRADOR)                            -->
+  <!-- ===================================================================== -->
+  <div id="editSaleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editSaleTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="editSaleTitle" class="modal-title">Editar venta</h2>
+          <p id="editSaleIdSubtitle" class="card-subtitle"></p>
+        </div>
+        <button type="button" class="btn-secondary" style="min-height:34px; padding:6px 10px;" onclick="App.closeModal('editSaleModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="editSaleForm" class="form-grid">
+          <input id="editSaleId" type="hidden" />
+          <div class="form-row-2">
+            <div class="field">
+              <label for="editSaleDate">Fecha <span class="req-star">*</span></label>
+              <input id="editSaleDate" class="input" type="date" required />
+            </div>
+            <div class="field">
+              <label for="editSaleQty">Cantidad <span class="req-star">*</span></label>
+              <input id="editSaleQty" class="input" type="number" min="1" step="1" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="editSaleCategory">Categoría <span class="req-star">*</span></label>
+            <select id="editSaleCategory" class="select" required></select>
+          </div>
+          <div class="field">
+            <label for="editSaleProduct">Descripción del producto <span class="req-star">*</span></label>
+            <input id="editSaleProduct" class="input" type="text" required />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="editSaleAmount">Monto (S/) <span class="req-star">*</span></label>
+              <input id="editSaleAmount" class="input" type="number" min="0.10" step="0.10" inputmode="decimal" required />
+            </div>
+            <div class="field">
+              <label for="editSaleMethod">Método de pago <span class="req-star">*</span></label>
+              <select id="editSaleMethod" class="select" required></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="editSaleClientInput">
+              Cliente
+              <span style="font-weight:400; color:var(--text-muted);">(Opcional)</span>
+            </label>
+            <div id="editSaleClientCombobox" class="combobox-wrap">
+              <div class="input-with-btn">
+                <input id="editSaleClientInput" class="input" type="text" placeholder="Escribe para buscar o agregar cliente..." autocomplete="off" />
+                <button type="button" id="editSaleClientClearBtn" class="input-trailing-btn hidden" aria-label="Limpiar cliente">✕</button>
+              </div>
+              <div id="editSaleClientDropdown" class="combobox-dropdown hidden" role="listbox"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="editSaleObs">Observaciones</label>
+            <input id="editSaleObs" class="input" type="text" />
+          </div>
+          <button type="submit" id="updateSaleBtn" class="btn-primary">Guardar cambios</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CONFIGURAR URL DE GOOGLE APPS SCRIPT                         -->
+  <!-- ===================================================================== -->
+  <div id="apiConfigModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apiConfigTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="apiConfigTitle" class="modal-title">Conexión con Google Apps Script</h2>
+          <p class="card-subtitle">Pega la URL de tu Web App desplegada (/exec)</p>
+        </div>
+        <button type="button" class="btn-secondary" style="min-height:34px; padding:6px 10px;" onclick="App.closeModal('apiConfigModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="apiConfigForm" class="form-grid">
+          <div class="field">
+            <label for="apiUrlInput">URL de la Web App</label>
+            <input id="apiUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <button type="submit" class="btn-primary">Guardar URL</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast global -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * CONFIGURACIÓN PRINCIPAL
+     * Pega aquí la URL de implementación de tu Google Apps Script (/exec)
+     * cuando despliegues en GitHub Pages.
+     * =========================================================================
+     */
+    const DEFAULT_APPS_SCRIPT_URL = '';
+
+    const STORAGE_KEYS = {
+      API_URL: 'tantarika_api_url_v2',
+      TOKEN: 'tantarika_session_token_v2',
+      EMAIL: 'tantarika_last_email_v2',
+      THEME: 'tantarika_theme_v2'
+    };
+
+    const AppState = {
+      token: '',
+      user: null,
+      serverToday: '',
+      categories: [],
+      paymentMethods: [],
+      clients: [],
+      sales: [],
+      payments: [],
+      authorizedUsers: [],
+      summaryPeriod: 'day',
+      activeTab: 'register',
+      activePaymentClientSaldo: 0
+    };
+
+    /* ======================================================================= */
+    /*  1. CLIENTE API (Soporta GitHub Pages fetch y Apps Script HtmlService)  */
+    /* ======================================================================= */
+    const Api = {
+      isGasNative() {
+        return typeof google !== 'undefined' && google.script && google.script.run;
+      },
+
+      getEndpointUrl() {
+        return (localStorage.getItem(STORAGE_KEYS.API_URL) || DEFAULT_APPS_SCRIPT_URL || '').trim();
+      },
+
+      async call(action, extraPayload = {}) {
+        const payload = Object.assign({ action, token: AppState.token }, extraPayload);
+
+        if (this.isGasNative()) {
+          return new Promise((resolve, reject) => {
+            google.script.run
+              .withSuccessHandler(res => {
+                if (!res || !res.ok) {
+                  reject(new ApiError((res && res.error) || 'Error del servidor.', res && res.code));
+                } else {
+                  resolve(res);
+                }
+              })
+              .withFailureHandler(err => reject(new ApiError(err.message || String(err))))
+              .apiHandler(payload);
+          });
+        }
+
+        const url = this.getEndpointUrl();
+        if (!url) {
+          throw new ApiError('Falta configurar la URL de Google Apps Script (botón "URL API").');
+        }
+
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+
+        if (!response.ok) {
+          throw new ApiError('Error de red HTTP ' + response.status);
+        }
+
+        const json = await response.json();
+        if (!json || !json.ok) {
+          throw new ApiError((json && json.error) || 'No se pudo completar la operación.', json && json.code);
+        }
+        return json;
+      }
+    };
+
+    class ApiError extends Error {
+      constructor(message, code) {
+        super(message);
+        this.code = code || '';
+      }
+    }
+
+    /* ======================================================================= */
+    /*  2. UTILIDADES DE FORMATO Y SEGURIDAD                                   */
+    /* ======================================================================= */
+    const Utils = {
+      escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      },
+
+      money(n) {
+        const val = Number(n) || 0;
+        return 'S/ ' + val.toLocaleString('es-PE', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      },
+
+      todayYMD() {
+        if (AppState.serverToday) return AppState.serverToday;
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      },
+
+      formatDisplayDate(ymd) {
+        if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd || '-';
+        const [y, m, d] = ymd.split('-');
+        return `${d}/${m}/${y}`;
+      },
+
+      initials(name) {
+        const parts = String(name || 'TK').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'TK';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      },
+
+      normalizeSearch(str) {
+        return String(str || '')
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      },
+
+      slugifyPhotoName(str) {
+        return this.normalizeSearch(str).replace(/[^a-z0-9_-]/g, '');
+      },
+
+      setLoading(btn, loading, loadingText = 'Procesando...') {
+        if (!btn) return;
+        if (loading) {
+          btn.dataset.originalHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = `<span class="spinner"></span><span>${Utils.escapeHtml(loadingText)}</span>`;
+        } else {
+          btn.disabled = false;
+          if (btn.dataset.originalHtml) {
+            btn.innerHTML = btn.dataset.originalHtml;
+          }
+        }
+      }
+    };
+
+    /* ======================================================================= */
+    /*  3. CONTROLADOR DE TEMA OSCURO Y NOTIFICACIONES                         */
+    /* ======================================================================= */
+    const Theme = {
+      init() {
+        const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+        const preferred = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        this.apply(preferred);
+      },
+
+      toggle() {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        this.apply(next);
+        localStorage.setItem(STORAGE_KEYS.THEME, next);
+      },
+
+      apply(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        document.querySelectorAll('.theme-icon').forEach(el => {
+          el.textContent = isDark ? '☀️' : '🌙';
+        });
+        document.querySelectorAll('.theme-label').forEach(el => {
+          el.textContent = isDark ? 'Claro' : 'Oscuro';
+        });
+      }
+    };
+
+    let toastTimer = null;
+    function showToast(message, type = 'info') {
+      const el = document.getElementById('toast');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+    }
+
+    /* ======================================================================= */
+    /*  4. LÓGICA PRINCIPAL DE LA APLICACIÓN                                   */
+    /* ======================================================================= */
+    const App = {
+      init() {
+        Theme.init();
+        this.bindEvents();
+
+        const savedEmail = localStorage.getItem(STORAGE_KEYS.EMAIL) || '';
+        if (savedEmail) document.getElementById('loginEmail').value = savedEmail;
+
+        const savedToken = localStorage.getItem(STORAGE_KEYS.TOKEN) || '';
+        if (savedToken && (Api.isGasNative() || Api.getEndpointUrl())) {
+          AppState.token = savedToken;
+          this.restoreSession();
+        }
+      },
+
+      bindEvents() {
+        document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => Theme.toggle());
+        });
+
+        document.getElementById('togglePinBtn').addEventListener('click', () => {
+          const pinInput = document.getElementById('loginPin');
+          pinInput.type = pinInput.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('openApiConfigBtn').addEventListener('click', () => {
+          document.getElementById('apiUrlInput').value = Api.getEndpointUrl();
+          this.openModal('apiConfigModal');
+        });
+
+        document.getElementById('apiConfigForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const url = document.getElementById('apiUrlInput').value.trim();
+          if (url) {
+            localStorage.setItem(STORAGE_KEYS.API_URL, url);
+            showToast('URL de API guardada correctamente.', 'success');
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.API_URL);
+            showToast('URL personalizada limpiada.', 'info');
+          }
+          this.closeModal('apiConfigModal');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', e => this.handleLogin(e));
+        document.getElementById('logoutBtn').addEventListener('click', () => this.handleLogout());
+        document.getElementById('refreshDataBtn').addEventListener('click', () => this.refreshData());
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => this.switchTab(btn.dataset.tab));
+        });
+
+        // Stepper de cantidad
+        document.querySelectorAll('.stepper-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const input = document.getElementById('saleQty');
+            const next = Math.max(1, (parseInt(input.value, 10) || 1) + parseInt(btn.dataset.step, 10));
+            input.value = next;
+          });
+        });
+
+        // Formularios de venta y edición
+        document.getElementById('saleForm').addEventListener('submit', e => this.handleCreateSale(e));
+        document.getElementById('editSaleForm').addEventListener('submit', e => this.handleUpdateSale(e));
+
+        // Resumen Día / Mes / Año
+        document.querySelectorAll('.seg-btn[data-period]').forEach(btn => {
+          btn.addEventListener('click', () => this.setSummaryPeriod(btn.dataset.period));
+        });
+        document.getElementById('summaryDateInput').addEventListener('change', () => this.renderSummary());
+        document.getElementById('summaryMonthInput').addEventListener('change', () => this.renderSummary());
+        document.getElementById('summaryYearSelect').addEventListener('change', () => this.renderSummary());
+
+        // Filtros historial
+        ['historySearch', 'historyCatFilter', 'historyMethodFilter', 'historyDateFilter'].forEach(id => {
+          document.getElementById(id).addEventListener('input', () => this.renderHistory());
+        });
+
+        // Modal de Deudas y Pagos
+        document.getElementById('openDebtorsBtn').addEventListener('click', () => this.openDebtorsModal());
+        document.getElementById('debtorSearchInput').addEventListener('input', () => this.renderDebtorsModal());
+        document.getElementById('paymentForm').addEventListener('submit', e => this.handleCreatePayment(e));
+        document.getElementById('payFullBtn').addEventListener('click', () => {
+          if (AppState.activePaymentClientSaldo > 0) {
+            document.getElementById('payAmount').value = AppState.activePaymentClientSaldo.toFixed(2);
+          }
+        });
+
+        // Formularios Admin
+        document.getElementById('adminClientForm').addEventListener('submit', e => this.handleAdminCreateClient(e));
+        document.getElementById('adminCategoryForm').addEventListener('submit', e => this.handleAdminCreateCategory(e));
+        document.getElementById('adminMethodForm').addEventListener('submit', e => this.handleAdminCreateMethod(e));
+        document.getElementById('adminUserForm').addEventListener('submit', e => this.handleAdminCreateUser(e));
+
+        // Cerrar modales al hacer clic fuera
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', e => {
+            if (e.target === backdrop) this.closeModal(backdrop.id);
+          });
+        });
+
+        // Combobox buscable de clientes (en Registrar venta y Editar venta)
+        this.saleClientCombo = this.createClientCombobox({
+          wrapId: 'saleClientCombobox',
+          inputId: 'saleClientInput',
+          clearBtnId: 'saleClientClearBtn',
+          dropdownId: 'saleClientDropdown'
+        });
+        this.editSaleClientCombo = this.createClientCombobox({
+          wrapId: 'editSaleClientCombobox',
+          inputId: 'editSaleClientInput',
+          clearBtnId: 'editSaleClientClearBtn',
+          dropdownId: 'editSaleClientDropdown'
+        });
+
+        document.addEventListener('click', e => {
+          if (!e.target.closest('.combobox-wrap')) {
+            document.querySelectorAll('.combobox-dropdown').forEach(el => el.classList.add('hidden'));
+          }
+        });
+      },
+
+      createClientCombobox({ wrapId, inputId, clearBtnId, dropdownId }) {
+        const wrap = document.getElementById(wrapId);
+        const input = document.getElementById(inputId);
+        const clearBtn = document.getElementById(clearBtnId);
+        const dropdown = document.getElementById(dropdownId);
+
+        const syncClearBtn = () => {
+          clearBtn.classList.toggle('hidden', !input.value.trim());
+        };
+
+        const close = () => dropdown.classList.add('hidden');
+
+        const renderDropdown = () => {
+          const raw = input.value.trim();
+          const normQuery = Utils.normalizeSearch(raw);
+
+          const sorted = [...AppState.clients].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+          const matches = normQuery
+            ? sorted
+                .filter(c => Utils.normalizeSearch(c.name).includes(normQuery))
+                .sort((a, b) => {
+                  const na = Utils.normalizeSearch(a.name);
+                  const nb = Utils.normalizeSearch(b.name);
+                  const aExact = na === normQuery ? 0 : (na.startsWith(normQuery) ? 1 : 2);
+                  const bExact = nb === normQuery ? 0 : (nb.startsWith(normQuery) ? 1 : 2);
+                  if (aExact !== bExact) return aExact - bExact;
+                  return a.name.localeCompare(b.name, 'es');
+                })
+            : sorted;
+
+          const exactClient = raw
+            ? AppState.clients.find(c => c.name.trim().toLowerCase() === raw.toLowerCase())
+            : null;
+
+          let html = '';
+
+          if (raw && !exactClient) {
+            html += `
+              <button type="button" class="combobox-item add-new" data-add-client="${Utils.escapeHtml(raw)}">
+                <span>➕ Agregar "${Utils.escapeHtml(raw)}"</span>
+                <span class="badge">Nuevo</span>
+              </button>
+            `;
+          }
+
+          if (matches.length === 0 && !raw) {
+            html += '<div class="combobox-empty">No hay clientes registrados todavía. Escribe un nombre para agregarlo.</div>';
+          } else if (matches.length === 0 && raw) {
+            html += '<div class="combobox-empty">No hay coincidencias en NombreCliente. Haz clic arriba para agregarlo.</div>';
+          } else {
+            html += matches.slice(0, 40).map(c => {
+              const isExact = exactClient && c.name.toLowerCase() === exactClient.name.toLowerCase();
+              let badgeHtml = '<span class="badge">Registrado</span>';
+              if (c.saldo > 0) {
+                badgeHtml = `<span class="badge debt">${isExact ? 'Idéntico · ' : ''}Debe ${Utils.money(c.saldo)}</span>`;
+              } else if (isExact) {
+                badgeHtml = '<span class="badge cash">Idéntico</span>';
+              }
+              return `
+                <button type="button" class="combobox-item" data-select-client="${Utils.escapeHtml(c.name)}">
+                  <span>${Utils.escapeHtml(c.name)}</span>
+                  ${badgeHtml}
+                </button>
+              `;
+            }).join('');
+          }
+
+          dropdown.innerHTML = html;
+          dropdown.classList.remove('hidden');
+
+          dropdown.querySelectorAll('[data-select-client]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              input.value = btn.dataset.selectClient;
+              syncClearBtn();
+              close();
+            });
+          });
+
+          const addBtn = dropdown.querySelector('[data-add-client]');
+          if (addBtn) {
+            addBtn.addEventListener('click', async () => {
+              const newName = addBtn.dataset.addClient.trim();
+              if (!newName) return;
+              addBtn.disabled = true;
+              addBtn.innerHTML = '<span>Guardando cliente en NombreCliente...</span>';
+              try {
+                const res = await Api.call('createClient', {
+                  data: { nombre: newName, observacion: '-' }
+                });
+                AppState.clients = res.clients || AppState.clients;
+                const savedName = (res.client && res.client.name) || newName;
+                input.value = savedName;
+                syncClearBtn();
+                close();
+                App.renderAll();
+                showToast(res.message || `Cliente "${savedName}" agregado.`, 'success');
+              } catch (err) {
+                App.handleApiError(err);
+                renderDropdown();
+              }
+            });
+          }
+        };
+
+        input.addEventListener('focus', () => renderDropdown());
+        input.addEventListener('input', () => {
+          syncClearBtn();
+          renderDropdown();
+        });
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Escape') close();
+        });
+
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          syncClearBtn();
+          renderDropdown();
+          input.focus();
+        });
+
+        return {
+          getValue: () => input.value.trim(),
+          setValue: val => {
+            input.value = val || '';
+            syncClearBtn();
+          },
+          refresh: () => {
+            syncClearBtn();
+            if (!dropdown.classList.contains('hidden')) renderDropdown();
+          },
+          close
+        };
+      },
+
+      async restoreSession() {
+        try {
+          const data = await Api.call('bootstrap');
+          this.applyBootstrap(data);
+          this.enterApp();
+        } catch (err) {
+          AppState.token = '';
+          localStorage.removeItem(STORAGE_KEYS.TOKEN);
+        }
+      },
+
+      async handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const pin = document.getElementById('loginPin').value.trim();
+        const btn = document.getElementById('loginSubmitBtn');
+
+        Utils.setLoading(btn, true, 'Verificando...');
+        try {
+          const res = await Api.call('login', { email, pin });
+          AppState.token = res.token;
+          localStorage.setItem(STORAGE_KEYS.TOKEN, res.token);
+          localStorage.setItem(STORAGE_KEYS.EMAIL, email);
+          document.getElementById('loginPin').value = '';
+          this.applyBootstrap(res);
+          this.enterApp();
+          showToast('Bienvenido, ' + (res.user.alias || res.user.name), 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      async handleLogout() {
+        try {
+          if (AppState.token) await Api.call('logout');
+        } catch (_) {}
+        AppState.token = '';
+        AppState.user = null;
+        localStorage.removeItem(STORAGE_KEYS.TOKEN);
+        document.getElementById('appView').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+        showToast('Sesión cerrada.', 'info');
+      },
+
+      async refreshData() {
+        const btn = document.getElementById('refreshDataBtn');
+        btn.disabled = true;
+        try {
+          const res = await Api.call('bootstrap');
+          this.applyBootstrap(res);
+          this.renderAll();
+          showToast('Datos actualizados.', 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          btn.disabled = false;
+        }
+      },
+
+      applyBootstrap(data) {
+        AppState.user = data.user || null;
+        AppState.serverToday = data.serverToday || Utils.todayYMD();
+        AppState.categories = data.categories || [];
+        AppState.paymentMethods = data.paymentMethods || [];
+        AppState.clients = data.clients || [];
+        AppState.sales = data.sales || [];
+        AppState.payments = data.payments || [];
+        AppState.authorizedUsers = data.authorizedUsers || [];
+      },
+
+      enterApp() {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('appView').classList.remove('hidden');
+
+        // Valores iniciales de fecha
+        const today = Utils.todayYMD();
+        document.getElementById('saleDate').value = today;
+        document.getElementById('todayBadge').textContent = Utils.formatDisplayDate(today);
+        document.getElementById('summaryDateInput').value = today;
+        document.getElementById('summaryMonthInput').value = today.slice(0, 7);
+
+        this.renderHeader();
+        this.renderAll();
+        this.switchTab('register');
+      },
+
+      renderHeader() {
+        const user = AppState.user;
+        if (!user) return;
+        const displayAlias = user.alias || user.name || 'Usuario';
+        document.getElementById('userDisplayName').textContent = displayAlias;
+        document.getElementById('userInitials').textContent = Utils.initials(displayAlias);
+
+        // =====================================================================
+        // FOTO DEL USUARIO ACTIVO (Edita aquí las rutas de imagen por Alias)
+        // Ejemplo: 'img/colaborador1.jpg'
+        // =====================================================================
+        const USER_PHOTOS_BY_ALIAS = {
+          'Esmar': 'img/esmar.jpg',
+          'Lichi': 'img/lichi.jpg',
+          'Lidia': 'img/lidia.jpg',
+          'Colaborador1': 'img/colaborador1.jpg'
+        };
+
+        const avatarImg = document.getElementById('userAvatarImg');
+        const avatarFallback = document.getElementById('userInitials');
+        const photoSlug = Utils.slugifyPhotoName(displayAlias);
+        const userPhotoPath = USER_PHOTOS_BY_ALIAS[displayAlias]
+          || (photoSlug ? `img/${photoSlug}.jpg` : 'img/fotoAvatar.jpg');
+
+        avatarFallback.classList.add('hidden');
+        avatarImg.style.display = 'block';
+        avatarImg.alt = displayAlias;
+        delete avatarImg.dataset.triedDefault;
+        avatarImg.onerror = function () {
+          if (!this.dataset.triedDefault && !String(this.getAttribute('src')).endsWith('fotoAvatar.jpg')) {
+            this.dataset.triedDefault = '1';
+            this.src = 'img/fotoAvatar.jpg';
+            return;
+          }
+          this.style.display = 'none';
+          avatarFallback.classList.remove('hidden');
+        };
+        avatarImg.src = userPhotoPath;
+
+        const badge = document.getElementById('userRoleBadge');
+        badge.textContent = user.role || 'Colaborador';
+        badge.className = 'role-badge' + (user.isAdmin ? ' admin' : '');
+
+        const adminNav = document.getElementById('navAdminBtn');
+        adminNav.classList.toggle('hidden', !user.isAdmin);
+      },
+
+      renderAll() {
+        this.renderSaleFormOptions();
+        this.renderTodaySales();
+        this.populateSummaryYears();
+        this.renderSummary();
+        this.populateHistoryFilters();
+        this.renderHistory();
+        this.updateDebtorsBadge();
+        if (AppState.user && AppState.user.isAdmin) {
+          this.renderAdminPanel();
+        }
+      },
+
+      switchTab(tabName) {
+        if (tabName === 'admin' && !(AppState.user && AppState.user.isAdmin)) {
+          showToast('Solo el Administrador puede acceder a esta sección.', 'warning');
+          return;
+        }
+        AppState.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+      },
+
+      /* --------------------------------------------------------------------- */
+      /*  FORMULARIO DE VENTAS Y VENTAS DEL DÍA                                */
+      /* --------------------------------------------------------------------- */
+      renderSaleFormOptions() {
+        // Chips de categorías
+        const catBox = document.getElementById('saleCategoryChips');
+        const currentCat = document.getElementById('saleCategory').value;
+        catBox.innerHTML = AppState.categories.map(c => {
+          const active = c.name === currentCat ? ' active' : '';
+          return `<button type="button" class="choice-chip${active}" data-cat="${Utils.escapeHtml(c.name)}">${Utils.escapeHtml(c.name)}</button>`;
+        }).join('');
+
+        catBox.querySelectorAll('.choice-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            document.getElementById('saleCategory').value = chip.dataset.cat;
+            catBox.querySelectorAll('.choice-chip').forEach(x => x.classList.remove('active'));
+            chip.classList.add('active');
+          });
+        });
+
+        // Chips de métodos de pago
+        const methodBox = document.getElementById('saleMethodChips');
+        const currentMethod = document.getElementById('saleMethod').value || (AppState.paymentMethods[0] ? AppState.paymentMethods[0].name : '');
+        document.getElementById('saleMethod').value = currentMethod;
+
+        methodBox.innerHTML = AppState.paymentMethods.map(m => {
+          const isSelected = m.name === currentMethod;
+          const isDebt = m.name.toLowerCase() === 'debe';
+          const cls = isSelected ? (isDebt ? ' debt-active' : ' active') : '';
+          return `<button type="button" class="choice-chip${cls}" data-method="${Utils.escapeHtml(m.name)}">${Utils.escapeHtml(m.name)}</button>`;
+        }).join('');
+
+        methodBox.querySelectorAll('.choice-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const val = chip.dataset.method;
+            document.getElementById('saleMethod').value = val;
+            methodBox.querySelectorAll('.choice-chip').forEach(x => {
+              x.classList.remove('active', 'debt-active');
+            });
+            chip.classList.add(val.toLowerCase() === 'debe' ? 'debt-active' : 'active');
+            this.syncClientRequiredState(val);
+          });
+        });
+
+        this.syncClientRequiredState(currentMethod);
+
+        if (this.saleClientCombo) this.saleClientCombo.refresh();
+        if (this.editSaleClientCombo) this.editSaleClientCombo.refresh();
+
+        // Sugerencias de productos previos
+        const uniqueProducts = [...new Set(AppState.sales.map(s => s.producto).filter(Boolean))].slice(0, 80);
+        document.getElementById('productSuggestions').innerHTML = uniqueProducts
+          .map(p => `<option value="${Utils.escapeHtml(p)}"></option>`)
+          .join('');
+      },
+
+      syncClientRequiredState(methodName) {
+        const isDebt = String(methodName || '').trim().toLowerCase() === 'debe';
+        document.getElementById('saleClientDebtHint').classList.toggle('hidden', !isDebt);
+      },
+
+      async handleCreateSale(e) {
+        e.preventDefault();
+        const categoria = document.getElementById('saleCategory').value.trim();
+        const metodoPago = document.getElementById('saleMethod').value.trim();
+        const cliente = this.saleClientCombo ? this.saleClientCombo.getValue() : '';
+
+        if (!categoria) {
+          showToast('Selecciona una categoría.', 'warning');
+          return;
+        }
+        if (!metodoPago) {
+          showToast('Selecciona un método de pago.', 'warning');
+          return;
+        }
+
+        const btn = document.getElementById('saveSaleBtn');
+        Utils.setLoading(btn, true, 'Guardando...');
+        try {
+          const res = await Api.call('createSale', {
+            data: {
+              fecha: document.getElementById('saleDate').value,
+              categoria,
+              producto: document.getElementById('saleProduct').value.trim(),
+              cantidad: parseFloat(document.getElementById('saleQty').value) || 1,
+              monto: parseFloat(document.getElementById('saleAmount').value),
+              metodoPago,
+              cliente,
+              observaciones: document.getElementById('saleObs').value.trim() || '-'
+            }
+          });
+
+          this.applyBootstrap(res.data);
+          this.renderAll();
+
+          // Limpiar campos del producto manteniendo fecha y método ágil
+          document.getElementById('saleProduct').value = '';
+          document.getElementById('saleQty').value = '1';
+          document.getElementById('saleAmount').value = '';
+          document.getElementById('saleObs').value = '';
+          if (this.saleClientCombo) {
+            this.saleClientCombo.setValue('');
+            this.saleClientCombo.close();
+          }
+          showToast(res.message || 'Venta registrada.', 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      renderTodaySales() {
+        const today = Utils.todayYMD();
+        const todaySales = AppState.sales.filter(s => s.fecha === today);
+        const total = todaySales.reduce((acc, s) => acc + s.monto, 0);
+
+        document.getElementById('todaySummaryLine').textContent =
+          `${todaySales.length} venta${todaySales.length === 1 ? '' : 's'} · Total ${Utils.money(total)}`;
+
+        const box = document.getElementById('todaySalesList');
+        if (todaySales.length === 0) {
+          box.innerHTML = '<div class="empty-state">Aún no hay ventas registradas hoy.</div>';
+          return;
+        }
+        box.innerHTML = todaySales.slice(0, 10).map(s => this.buildSaleCardHtml(s)).join('');
+      },
+
+      buildSaleCardHtml(sale) {
+        const isAdmin = AppState.user && AppState.user.isAdmin;
+        const isDebt = sale.metodoPago.toLowerCase() === 'debe';
+        const isCash = sale.metodoPago.toLowerCase() === 'efectivo';
+        const methodClass = isDebt ? 'debt' : (isCash ? 'cash' : 'digital');
+
+        return `
+          <article class="sale-item">
+            <div class="sale-top">
+              <div>
+                <div class="sale-title">${Utils.escapeHtml(sale.producto)} <span style="font-weight:500; color:var(--text-muted);">×${sale.cantidad}</span></div>
+                <div class="sale-badges" style="margin-top:5px;">
+                  <span class="badge">${Utils.escapeHtml(sale.categoria)}</span>
+                  <span class="badge ${methodClass}">${Utils.escapeHtml(sale.metodoPago)}</span>
+                  ${sale.cliente ? `<span class="badge">👤 ${Utils.escapeHtml(sale.cliente)}</span>` : ''}
+                </div>
+              </div>
+              <div class="sale-amount">${Utils.money(sale.monto)}</div>
+            </div>
+            <div class="sale-footer">
+              <span>${Utils.escapeHtml(sale.id)} · ${Utils.formatDisplayDate(sale.fecha)}${sale.observaciones && sale.observaciones !== '-' ? ' · ' + Utils.escapeHtml(sale.observaciones) : ''}</span>
+              ${isAdmin ? `
+                <div class="sale-actions">
+                  <button type="button" class="btn-edit-soft" onclick="App.openEditSale('${Utils.escapeHtml(sale.id)}')">✏️ Editar</button>
+                  <button type="button" class="btn-danger-soft" onclick="App.handleDeleteSale('${Utils.escapeHtml(sale.id)}')">🗑️ Eliminar</button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      },
+
+      /* --------------------------------------------------------------------- */
+      /*  RESUMEN POR CATEGORÍA (DÍA / MES / AÑO) Y KPIs                       */
+      /* --------------------------------------------------------------------- */
+      setSummaryPeriod(period) {
+        AppState.summaryPeriod = period;
+        document.querySelectorAll('.seg-btn[data-period]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.period === period);
+        });
+        document.getElementById('summaryPickerDay').classList.toggle('hidden', period !== 'day');
+        document.getElementById('summaryPickerMonth').classList.toggle('hidden', period !== 'month');
+        document.getElementById('summaryPickerYear').classList.toggle('hidden', period !== 'year');
+        this.renderSummary();
+      },
+
+      populateSummaryYears() {
+        const select = document.getElementById('summaryYearSelect');
+        const prev = select.value;
+        const years = new Set([Utils.todayYMD().slice(0, 4)]);
+        AppState.sales.forEach(s => {
+          if (s.fecha && s.fecha.length >= 4) years.add(s.fecha.slice(0, 4));
+        });
+        const sorted = [...years].sort((a, b) => b.localeCompare(a));
+        select.innerHTML = sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+        select.value = prev && years.has(prev) ? prev : sorted[0];
+      },
+
+      renderSummary() {
+        const period = AppState.summaryPeriod;
+        let filterPrefix = '';
+        let label = '';
+
+        if (period === 'day') {
+          filterPrefix = document.getElementById('summaryDateInput').value || Utils.todayYMD();
+          label = 'Día ' + Utils.formatDisplayDate(filterPrefix);
+        } else if (period === 'month') {
+          filterPrefix = document.getElementById('summaryMonthInput').value || Utils.todayYMD().slice(0, 7);
+          label = 'Mes ' + filterPrefix;
+        } else {
+          filterPrefix = document.getElementById('summaryYearSelect').value || Utils.todayYMD().slice(0, 4);
+          label = 'Año ' + filterPrefix;
+        }
+
+        const filteredSales = AppState.sales.filter(s => s.fecha && s.fecha.startsWith(filterPrefix));
+        const filteredPayments = AppState.payments.filter(p => p.fecha && p.fecha.startsWith(filterPrefix));
+
+        const totalSales = filteredSales.reduce((sum, s) => sum + s.monto, 0);
+        const totalUnits = filteredSales.reduce((sum, s) => sum + s.cantidad, 0);
+        const ticketAvg = filteredSales.length ? totalSales / filteredSales.length : 0;
+
+        const totalDebe = filteredSales
+          .filter(s => s.metodoPago.toLowerCase() === 'debe')
+          .reduce((sum, s) => sum + s.monto, 0);
+        const totalContado = totalSales - totalDebe;
+
+        const paymentsCollected = filteredPayments.reduce((sum, p) => sum + p.monto, 0);
+        const pendingDebtGlobal = AppState.clients.reduce((sum, c) => sum + Math.max(0, c.saldo), 0);
+
+        document.getElementById('kpiGrid').innerHTML = `
+          <div class="kpi-card highlight">
+            <div class="kpi-label">Total vendido · ${Utils.escapeHtml(label)}</div>
+            <div class="kpi-value">${Utils.money(totalSales)}</div>
+            <div class="kpi-foot">${filteredSales.length} ventas · ${totalUnits} unidades · Ticket prom. ${Utils.money(ticketAvg)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cobrado al contado</div>
+            <div class="kpi-value" style="color:var(--success);">${Utils.money(totalContado)}</div>
+            <div class="kpi-foot">${totalSales > 0 ? ((totalContado / totalSales) * 100).toFixed(0) : 0}% de las ventas</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Vendido a crédito (Debe)</div>
+            <div class="kpi-value" style="color:var(--danger);">${Utils.money(totalDebe)}</div>
+            <div class="kpi-foot">${totalSales > 0 ? ((totalDebe / totalSales) * 100).toFixed(0) : 0}% fiado en período</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Abonos cobrados</div>
+            <div class="kpi-value" style="color:var(--info);">${Utils.money(paymentsCollected)}</div>
+            <div class="kpi-foot">${filteredPayments.length} pago${filteredPayments.length === 1 ? '' : 's'} de deuda</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Deuda total por cobrar</div>
+            <div class="kpi-value" style="color:var(--warning);">${Utils.money(pendingDebtGlobal)}</div>
+            <div class="kpi-foot">Saldo global actual</div>
+          </div>
+        `;
+
+        // Agrupar por categoría
+        document.getElementById('catPeriodSubtitle').textContent = label;
+        const catMap = {};
+        filteredSales.forEach(s => {
+          const key = s.categoria || 'Sin categoría';
+          if (!catMap[key]) catMap[key] = { name: key, total: 0, count: 0, units: 0 };
+          catMap[key].total += s.monto;
+          catMap[key].count += 1;
+          catMap[key].units += s.cantidad;
+        });
+
+        const catList = Object.values(catMap).sort((a, b) => b.total - a.total);
+        const catBox = document.getElementById('categoryBreakdown');
+        if (catList.length === 0) {
+          catBox.innerHTML = '<div class="empty-state">No hay ventas registradas en este período.</div>';
+        } else {
+          const maxTotal = catList[0].total || 1;
+          catBox.innerHTML = catList.map(c => {
+            const pct = totalSales > 0 ? ((c.total / totalSales) * 100) : 0;
+            const barWidth = Math.max(4, (c.total / maxTotal) * 100);
+            return `
+              <div class="cat-bar-item">
+                <div class="cat-bar-top">
+                  <span class="cat-name">${Utils.escapeHtml(c.name)}</span>
+                  <span class="cat-amount">${Utils.money(c.total)}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${barWidth.toFixed(1)}%;"></div>
+                </div>
+                <div class="cat-bar-meta">
+                  <span>${c.count} venta${c.count === 1 ? '' : 's'} · ${c.units} und.</span>
+                  <span>${pct.toFixed(1)}%</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Agrupar por método de pago
+        const methodMap = {};
+        AppState.paymentMethods.forEach(m => { methodMap[m.name] = 0; });
+        filteredSales.forEach(s => {
+          const key = s.metodoPago || 'Otro';
+          methodMap[key] = (methodMap[key] || 0) + s.monto;
+        });
+
+        document.getElementById('methodBreakdown').innerHTML = Object.keys(methodMap).map(name => `
+          <div class="method-mini-card">
+            <span class="method-mini-name">${Utils.escapeHtml(name)}</span>
+            <span class="method-mini-val">${Utils.money(methodMap[name])}</span>
+          </div>
+        `).join('');
+      },
+
+      /* --------------------------------------------------------------------- */
+      /*  HISTORIAL + EDICIÓN/ELIMINACIÓN (SOLO ADMIN)                         */
+      /* --------------------------------------------------------------------- */
+      populateHistoryFilters() {
+        const isAdmin = AppState.user && AppState.user.isAdmin;
+        document.getElementById('historyRoleHint').textContent = isAdmin
+          ? 'Modo Administrador: puedes editar o eliminar registros.'
+          : 'Modo consulta: solo un Administrador puede editar o eliminar.';
+
+        const catSel = document.getElementById('historyCatFilter');
+        const prevCat = catSel.value;
+        catSel.innerHTML = '<option value="">Todas las categorías</option>' +
+          AppState.categories.map(c => `<option value="${Utils.escapeHtml(c.name)}">${Utils.escapeHtml(c.name)}</option>`).join('');
+        catSel.value = prevCat;
+
+        const metSel = document.getElementById('historyMethodFilter');
+        const prevMet = metSel.value;
+        metSel.innerHTML = '<option value="">Todos los pagos</option>' +
+          AppState.paymentMethods.map(m => `<option value="${Utils.escapeHtml(m.name)}">${Utils.escapeHtml(m.name)}</option>`).join('');
+        metSel.value = prevMet;
+      },
+
+      renderHistory() {
+        const q = document.getElementById('historySearch').value.trim().toLowerCase();
+        const cat = document.getElementById('historyCatFilter').value;
+        const met = document.getElementById('historyMethodFilter').value;
+        const date = document.getElementById('historyDateFilter').value;
+
+        const filtered = AppState.sales.filter(s => {
+          if (cat && s.categoria !== cat) return false;
+          if (met && s.metodoPago !== met) return false;
+          if (date && s.fecha !== date) return false;
+          if (q) {
+            const hay = `${s.id} ${s.producto} ${s.cliente} ${s.categoria} ${s.observaciones}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const listEl = document.getElementById('historySalesList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="card empty-state">No se encontraron ventas con esos filtros.</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.slice(0, 100).map(s => this.buildSaleCardHtml(s)).join('');
+      },
+
+      openEditSale(saleId) {
+        if (!(AppState.user && AppState.user.isAdmin)) {
+          showToast('Solo el Administrador puede editar ventas.', 'warning');
+          return;
+        }
+        const sale = AppState.sales.find(s => s.id === saleId);
+        if (!sale) return;
+
+        document.getElementById('editSaleId').value = sale.id;
+        document.getElementById('editSaleIdSubtitle').textContent = 'Registro ' + sale.id;
+        document.getElementById('editSaleDate').value = sale.fecha;
+        document.getElementById('editSaleQty').value = sale.cantidad;
+        document.getElementById('editSaleProduct').value = sale.producto;
+        document.getElementById('editSaleAmount').value = sale.monto.toFixed(2);
+        document.getElementById('editSaleObs').value = sale.observaciones === '-' ? '' : sale.observaciones;
+
+        const catSel = document.getElementById('editSaleCategory');
+        catSel.innerHTML = AppState.categories.map(c => `<option value="${Utils.escapeHtml(c.name)}">${Utils.escapeHtml(c.name)}</option>`).join('');
+        catSel.value = sale.categoria;
+
+        const metSel = document.getElementById('editSaleMethod');
+        metSel.innerHTML = AppState.paymentMethods.map(m => `<option value="${Utils.escapeHtml(m.name)}">${Utils.escapeHtml(m.name)}</option>`).join('');
+        metSel.value = sale.metodoPago;
+
+        if (this.editSaleClientCombo) {
+          this.editSaleClientCombo.setValue(sale.cliente || '');
+          this.editSaleClientCombo.close();
+        }
+
+        this.openModal('editSaleModal');
+      },
+
+      async handleUpdateSale(e) {
+        e.preventDefault();
+        const btn = document.getElementById('updateSaleBtn');
+        Utils.setLoading(btn, true, 'Actualizando...');
+        try {
+          const res = await Api.call('updateSale', {
+            data: {
+              id: document.getElementById('editSaleId').value,
+              fecha: document.getElementById('editSaleDate').value,
+              categoria: document.getElementById('editSaleCategory').value,
+              producto: document.getElementById('editSaleProduct').value.trim(),
+              cantidad: parseFloat(document.getElementById('editSaleQty').value) || 1,
+              monto: parseFloat(document.getElementById('editSaleAmount').value),
+              metodoPago: document.getElementById('editSaleMethod').value,
+              cliente: this.editSaleClientCombo ? this.editSaleClientCombo.getValue() : '',
+              observaciones: document.getElementById('editSaleObs').value.trim() || '-'
+            }
+          });
+          this.applyBootstrap(res.data);
+          this.renderAll();
+          this.closeModal('editSaleModal');
+          showToast(res.message || 'Venta actualizada.', 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      async handleDeleteSale(saleId) {
+        if (!(AppState.user && AppState.user.isAdmin)) {
+          showToast('Solo el Administrador puede eliminar ventas.', 'warning');
+          return;
+        }
+        if (!confirm(`¿Seguro que deseas eliminar la venta ${saleId}? Esta acción no se puede deshacer.`)) {
+          return;
+        }
+        try {
+          const res = await Api.call('deleteSale', { data: { id: saleId } });
+          this.applyBootstrap(res.data);
+          this.renderAll();
+          showToast(res.message || 'Venta eliminada.', 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        }
+      },
+
+      /* --------------------------------------------------------------------- */
+      /*  VENTANA DE CLIENTES CON DEUDA + REGISTRO DE PAGOS                    */
+      /* --------------------------------------------------------------------- */
+      updateDebtorsBadge() {
+        const debtors = AppState.clients.filter(c => c.saldo > 0.001);
+        document.getElementById('debtorsCountBadge').textContent = debtors.length;
+      },
+
+      openDebtorsModal() {
+        document.getElementById('debtorSearchInput').value = '';
+        this.hidePaymentForm();
+        this.renderDebtorsModal();
+        this.openModal('debtorsModal');
+      },
+
+      renderDebtorsModal() {
+        const query = document.getElementById('debtorSearchInput').value.trim().toLowerCase();
+        // Filtrar clientes con deuda (> 0) y ordenar estrictamente de mayor a menor Saldo_Soles
+        const allDebtors = AppState.clients
+          .filter(c => c.saldo > 0.001)
+          .sort((a, b) => b.saldo - a.saldo);
+
+        const totalDebt = allDebtors.reduce((acc, c) => acc + c.saldo, 0);
+        document.getElementById('debtorsTotalSubtitle').textContent =
+          `${allDebtors.length} cliente${allDebtors.length === 1 ? '' : 's'} · Por cobrar: ${Utils.money(totalDebt)}`;
+
+        const filtered = query
+          ? allDebtors.filter(c => c.name.toLowerCase().includes(query))
+          : allDebtors;
+
+        const listEl = document.getElementById('debtorsList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = allDebtors.length === 0
+            ? '<div class="card empty-state">🎉 ¡Excelente! No hay clientes con deuda pendiente.</div>'
+            : '<div class="card empty-state">No se encontró ningún cliente con ese nombre.</div>';
+        } else {
+          listEl.innerHTML = filtered.map(c => `
+            <article class="debtor-card">
+              <div class="debtor-head">
+                <div>
+                  <div class="debtor-name">${Utils.escapeHtml(c.name)}</div>
+                  <div style="font-size:0.74rem; color:var(--text-muted);">${Utils.escapeHtml(c.id)}${c.observacion && c.observacion !== '-' ? ' · ' + Utils.escapeHtml(c.observacion) : ''}</div>
+                </div>
+                <div class="debtor-saldo">${Utils.money(c.saldo)}</div>
+              </div>
+              <div class="debtor-stats">
+                <div>Consumo<strong>${Utils.money(c.consumo)}</strong></div>
+                <div>Fiado<strong>${Utils.money(c.deuda)}</strong></div>
+                <div>Pagado<strong>${Utils.money(c.pagos)}</strong></div>
+              </div>
+              <button type="button" class="btn-primary" style="min-height:40px; font-size:0.86rem;" onclick="App.showPaymentForm('${Utils.escapeHtml(c.name)}', ${c.saldo})">
+                💵 Registrar pago
+              </button>
+            </article>
+          `).join('');
+        }
+
+        // Mostrar últimos pagos filtrados si hay búsqueda
+        const payments = query
+          ? AppState.payments.filter(p => p.cliente.toLowerCase().includes(query))
+          : AppState.payments;
+
+        const payBox = document.getElementById('recentPaymentsList');
+        if (payments.length === 0) {
+          payBox.innerHTML = '<div class="empty-state" style="padding:12px;">Sin pagos registrados aún.</div>';
+        } else {
+          payBox.innerHTML = payments.slice(0, 8).map(p => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:0.82rem;">
+              <div>
+                <strong>${Utils.escapeHtml(p.cliente)}</strong>
+                <div style="font-size:0.72rem; color:var(--text-muted);">${Utils.escapeHtml(p.id)} · ${Utils.formatDisplayDate(p.fecha)}${p.observacion && p.observacion !== '-' ? ' · ' + Utils.escapeHtml(p.observacion) : ''}</div>
+              </div>
+              <strong style="color:var(--success);">${Utils.money(p.monto)}</strong>
+            </div>
+          `).join('');
+        }
+      },
+
+      showPaymentForm(clientName, saldo) {
+        AppState.activePaymentClientSaldo = Number(saldo) || 0;
+        document.getElementById('payClientName').value = clientName;
+        document.getElementById('paymentClientSubtitle').textContent =
+          `Cliente: ${clientName} · Deuda actual: ${Utils.money(saldo)}`;
+        document.getElementById('payAmount').value = '';
+        document.getElementById('payDate').value = Utils.todayYMD();
+        document.getElementById('payObs').value = '';
+        document.getElementById('paymentFormCard').classList.remove('hidden');
+        document.getElementById('payAmount').focus();
+      },
+
+      hidePaymentForm() {
+        document.getElementById('paymentFormCard').classList.add('hidden');
+      },
+
+      async handleCreatePayment(e) {
+        e.preventDefault();
+        const cliente = document.getElementById('payClientName').value.trim();
+        const monto = parseFloat(document.getElementById('payAmount').value);
+        const fecha = document.getElementById('payDate').value;
+        const observacion = document.getElementById('payObs').value.trim() || '-';
+
+        if (!(monto > 0)) {
+          showToast('Ingresa un monto de pago mayor a 0.', 'warning');
+          return;
+        }
+        if (AppState.activePaymentClientSaldo > 0 && monto > AppState.activePaymentClientSaldo + 0.01) {
+          const proceed = confirm(
+            `El monto (${Utils.money(monto)}) es mayor al saldo actual (${Utils.money(AppState.activePaymentClientSaldo)}). ¿Deseas registrarlo de todos modos?`
+          );
+          if (!proceed) return;
+        }
+
+        const btn = document.getElementById('savePaymentBtn');
+        Utils.setLoading(btn, true, 'Guardando...');
+        try {
+          const res = await Api.call('createPayment', {
+            data: { cliente, monto, fecha, observacion }
+          });
+          this.applyBootstrap(res.data);
+          this.renderAll();
+          this.hidePaymentForm();
+          this.renderDebtorsModal();
+          showToast(res.message || 'Pago registrado.', 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      /* --------------------------------------------------------------------- */
+      /*  PANEL ADMIN (CLIENTES, CATEGORÍAS, MÉTODOS, CORREOS AUTORIZADOS)     */
+      /* --------------------------------------------------------------------- */
+      renderAdminPanel() {
+        document.getElementById('adminCategoriesChips').innerHTML = AppState.categories
+          .map(c => `<span class="badge">${Utils.escapeHtml(c.id)} · ${Utils.escapeHtml(c.name)}</span>`)
+          .join('');
+
+        document.getElementById('adminMethodsChips').innerHTML = AppState.paymentMethods
+          .map(m => `<span class="badge">${Utils.escapeHtml(m.id)} · ${Utils.escapeHtml(m.name)}</span>`)
+          .join('');
+
+        document.getElementById('adminUsersList').innerHTML = AppState.authorizedUsers
+          .map(u => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:10px; background:var(--bg-elevated); font-size:0.8rem;">
+              <div>
+                <strong>${Utils.escapeHtml(u.alias || u.name)}</strong>
+                <span style="color:var(--text-muted); font-size:0.75rem;">(${Utils.escapeHtml(u.name)})</span>
+                <div style="color:var(--text-muted);">${Utils.escapeHtml(u.email)}</div>
+              </div>
+              <span class="badge">${Utils.escapeHtml(u.role)}</span>
+            </div>
+          `).join('');
+      },
+
+      async handleAdminCreateClient(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        Utils.setLoading(btn, true, 'Guardando...');
+        try {
+          const res = await Api.call('createClient', {
+            data: {
+              nombre: document.getElementById('newClientName').value.trim(),
+              observacion: document.getElementById('newClientObs').value.trim() || '-'
+            }
+          });
+          AppState.clients = res.clients || AppState.clients;
+          e.target.reset();
+          this.renderAll();
+          showToast(res.message, 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      async handleAdminCreateCategory(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        Utils.setLoading(btn, true, 'Guardando...');
+        try {
+          const res = await Api.call('createCategory', {
+            data: { nombre: document.getElementById('newCategoryName').value.trim() }
+          });
+          AppState.categories = res.categories || AppState.categories;
+          e.target.reset();
+          this.renderAll();
+          showToast(res.message, 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      async handleAdminCreateMethod(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        Utils.setLoading(btn, true, 'Guardando...');
+        try {
+          const res = await Api.call('createPaymentMethod', {
+            data: { nombre: document.getElementById('newMethodName').value.trim() }
+          });
+          AppState.paymentMethods = res.paymentMethods || AppState.paymentMethods;
+          e.target.reset();
+          this.renderAll();
+          showToast(res.message, 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      async handleAdminCreateUser(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        Utils.setLoading(btn, true, 'Guardando...');
+        try {
+          const res = await Api.call('createAuthorizedUser', {
+            data: {
+              email: document.getElementById('newUserEmail').value.trim(),
+              nombre: document.getElementById('newUserName').value.trim(),
+              alias: document.getElementById('newUserAlias').value.trim(),
+              tipo: document.getElementById('newUserRole').value,
+              pin: document.getElementById('newUserPin').value.trim(),
+              comentario: document.getElementById('newUserComment').value.trim() || '-'
+            }
+          });
+          AppState.authorizedUsers = res.authorizedUsers || AppState.authorizedUsers;
+          e.target.reset();
+          this.renderAll();
+          showToast(res.message, 'success');
+        } catch (err) {
+          this.handleApiError(err);
+        } finally {
+          Utils.setLoading(btn, false);
+        }
+      },
+
+      /* --------------------------------------------------------------------- */
+      /*  MODALES Y ERRORES                                                    */
+      /* --------------------------------------------------------------------- */
+      openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      },
+
+      closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      },
+
+      handleApiError(err) {
+        if (err && (err.code === 'SESSION_EXPIRED' || err.code === 'UNAUTHORIZED')) {
+          showToast(err.message, 'error');
+          this.handleLogout();
+          return;
+        }
+        showToast((err && err.message) || 'Ocurrió un error inesperado.', 'error');
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
